@@ -13,7 +13,7 @@ defineEmits<{ choose: [stage: number] }>();
     <button
       v-for="level in levels" :key="level.id" type="button" class="stage" :class="{ active: selected === level.id }"
       :disabled="!isUnlocked(level.id, records) || busy" :aria-current="selected === level.id ? 'step' : undefined"
-      :data-testid="'stage-' + level.id" @click="$emit('choose', level.id)"
+      :data-testid="'stage-' + level.id" :data-dual-trial="level.dual ? 'true' : undefined" @click="$emit('choose', level.id)"
     >
       <span class="stage-number">{{ String(level.id).padStart(2, '0') }}</span>
       <span class="stage-info">{{ level.name }}<small v-if="records[level.id]">最高 {{ records[level.id]?.score }}</small></span>

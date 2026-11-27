@@ -5,8 +5,8 @@ defineProps<{ note: string; depth: number; combo: string | null }>();
 </script>
 
 <template>
-  <div class="readout" aria-live="polite">
-    <span><Activity :size="15" aria-hidden="true" />{{ note }}</span>
+  <div class="readout" data-testid="turn-readout" aria-live="polite">
+    <span data-testid="turn-note"><Activity :size="15" aria-hidden="true" />{{ note }}</span>
     <span v-if="combo"><Zap :size="15" aria-hidden="true" />{{ combo }}</span>
     <span v-if="depth"><Layers3 :size="15" aria-hidden="true" />{{ depth }} 连锁</span>
   </div>

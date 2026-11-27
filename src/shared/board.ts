@@ -8,6 +8,8 @@ export interface Piece {
   id: number;
   color: Color;
   special?: Special;
+  /** 贯穿晶石：在两面的共用贯穿舱中显示为同一块石头。 */
+  through?: boolean;
 }
 
 export interface Grid {

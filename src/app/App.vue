@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { Gem, RotateCcw } from 'lucide-vue-next';
 import { BoardView } from '../features/board';
+import { DualBoardView, DualGuide } from '../features/dual-layer';
 import { GoalPanel, ResultDialog } from '../features/objectives';
 import { StageList } from '../features/progress';
 import { SpecialGuide } from '../features/specials';
 import { TurnReadout } from '../features/swap';
 import { useSession } from './session';
 
-const { levels, level, stage, records, grid, moves, tally, result, showResult, busy, hits, note, depth, combo,
-  selected, start, select } = useSession();
+const { levels, level, stage, records, grid, dualBoard, side, dualHits, moves, tally, result, showResult, busy, hits, note, depth, combo,
+  selected, start, select, flipSide } = useSession();
 </script>
 
 <template>
@@ -26,13 +27,25 @@ const { levels, level, stage, records, grid, moves, tally, result, showResult, b
     </header>
     <div class="play-layout">
       <section class="play-area">
-        <BoardView :grid="grid" :selected="selected" :hits="hits" :busy="busy || !!result" @select="select" />
+        <DualBoardView
+          v-if="level.dual && dualBoard"
+          :board="dualBoard"
+          :side="side"
+          :selected="selected"
+          :hits="dualHits"
+          :busy="busy || !!result"
+          @select="select"
+          @flip="flipSide()"
+          @show-side="flipSide($event)"
+        />
+        <BoardView v-else :grid="grid" :selected="selected" :hits="hits" :busy="busy || !!result" @select="select" />
         <TurnReadout :note="note" :depth="depth" :combo="combo" />
       </section>
       <aside>
         <GoalPanel :level="level" :tally="tally" />
         <StageList :levels="levels" :records="records" :selected="stage" :busy="busy" @choose="start" />
-        <SpecialGuide />
+        <DualGuide v-if="level.dual" />
+        <SpecialGuide v-else />
       </aside>
     </div>
   </main>

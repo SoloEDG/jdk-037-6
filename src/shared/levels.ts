@@ -10,6 +10,10 @@ export interface Level {
   objectives: Objective[];
   armor: [number, number][];
   starters?: [number, Special][];
+  /** 双层共振试炼：正反两面、共用贯穿舱。 */
+  dual?: boolean;
+  ports?: number[];
+  backArmor?: [number, number][];
 }
 
 export interface Tally {

@@ -3,7 +3,8 @@ import type { Result } from '../../../shared/levels';
 export type StageRecord = { score: number; remaining: number; chain: number };
 export type Records = Partial<Record<number, StageRecord>>;
 
-export const isUnlocked = (level: number, records: Records) => level === 1 || !!records[level - 1];
+export const isUnlocked = (level: number, records: Records) =>
+  level === 1 || level === 4 || !!records[level - 1];
 
 export function addResult(previous: Records, result: Result): Records {
   if (!result.won) return previous;
